@@ -1,0 +1,25 @@
+# CONFIGURAÇÃO GERAL DA APLICAÇÃO
+# ID da aplicação.
+spring:
+  application:
+    name: server
+
+# Porta onde o servidor Eureka vai rodar.
+# Alterado para 8081.
+server:
+  port: 8081
+
+# CONFIGURAÇÃO DO EUREKA (MODO STANDALONE)
+eureka:
+  client:
+    # FALSE: Como esta aplicação é o servidor, ela não deve tentar se registrar nela mesma.
+    # (Se fosse um cluster de servidores Eureka, isso seria true).
+    register-with-eureka: false
+
+    # FALSE: O servidor já detém a lista de serviços registrados,
+    # então não precisa "baixar" essa lista de outro lugar para uso local.
+    fetch-registry: false
+
+    # Define a URL base onde o Eureka escuta.
+    serviceUrl:
+      defaultZone: http://localhost:8081/eureka
